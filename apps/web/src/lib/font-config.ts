@@ -1,25 +1,13 @@
-import {
-  Inter,
-  Roboto,
-  Open_Sans,
-  Playfair_Display,
-  Comic_Neue,
-} from "next/font/google";
-
-// Configure all fonts
-const inter = Inter({ subsets: ["latin"] });
-const roboto = Roboto({ subsets: ["latin"], weight: ["400", "700"] });
-const openSans = Open_Sans({ subsets: ["latin"] });
-const playfairDisplay = Playfair_Display({ subsets: ["latin"] });
-const comicNeue = Comic_Neue({ subsets: ["latin"], weight: ["400", "700"] });
+// Font configuration - using system fonts for now
+// Google Fonts disabled due to network issues
 
 // Export font class mapping for use in components
 export const FONT_CLASS_MAP = {
-  Inter: inter.className,
-  Roboto: roboto.className,
-  "Open Sans": openSans.className,
-  "Playfair Display": playfairDisplay.className,
-  "Comic Neue": comicNeue.className,
+  Inter: "",
+  Roboto: "",
+  "Open Sans": "",
+  "Playfair Display": "",
+  "Comic Neue": "",
   Arial: "",
   Helvetica: "",
   "Times New Roman": "",
@@ -28,12 +16,12 @@ export const FONT_CLASS_MAP = {
 
 // Export individual fonts for use in layout
 export const fonts = {
-  inter,
-  roboto,
-  openSans,
-  playfairDisplay,
-  comicNeue,
+  inter: { className: "" },
+  roboto: { className: "" },
+  openSans: { className: "" },
+  playfairDisplay: { className: "" },
+  comicNeue: { className: "" },
 };
 
 // Default font for the body
-export const defaultFont = inter;
+export const defaultFont = { className: "" };

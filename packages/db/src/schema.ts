@@ -1,4 +1,4 @@
-import { pgTable, text, timestamp, boolean } from "drizzle-orm/pg-core";
+import { pgTable, text, timestamp, boolean, integer, real, uuid } from "drizzle-orm/pg-core";
 
 export const users = pgTable("users", {
   id: text("id").primaryKey(),
@@ -8,6 +8,8 @@ export const users = pgTable("users", {
     .default(false)
     .notNull(),
   image: text("image"),
+  // User preference mode: 'straight' or 'gay'
+  preferenceMode: text("preference_mode").default("straight").notNull(),
   createdAt: timestamp("created_at")
     .$defaultFn(() => /* @__PURE__ */ new Date())
     .notNull(),
@@ -65,5 +67,64 @@ export const waitlist = pgTable("waitlist", {
   email: text("email").notNull().unique(),
   createdAt: timestamp("created_at")
     .$defaultFn(() => /* @__PURE__ */ new Date())
+    .notNull(),
+}).enableRLS();
+
+// Recommendations table for travel, entertainment, dining, shopping
+export const recommendations = pgTable("recommendations", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  title: text("title").notNull(),
+  description: text("description").notNull(),
+  category: text("category").notNull(), // 'travel', 'entertainment', 'dining', 'shopping'
+  targetAudience: text("target_audience").notNull(), // 'straight', 'gay', 'both'
+  location: text("location").notNull(), // City, Country
+  country: text("country").notNull(),
+  city: text("city").notNull(),
+  address: text("address"),
+  imageUrl: text("image_url"),
+  rating: real("rating").default(0),
+  priceLevel: integer("price_level").default(2), // 1-5 scale
+  tags: text("tags").array(), // Array of tags like 'romantic', 'adventure', 'luxury', etc.
+  website: text("website"),
+  phone: text("phone"),
+  featured: boolean("featured").default(false),
+  createdAt: timestamp("created_at")
+    .$defaultFn(() => new Date())
+    .notNull(),
+  updatedAt: timestamp("updated_at")
+    .$defaultFn(() => new Date())
+    .notNull(),
+}).enableRLS();
+
+// User favorites
+export const favorites = pgTable("favorites", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  userId: text("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  recommendationId: uuid("recommendation_id")
+    .notNull()
+    .references(() => recommendations.id, { onDelete: "cascade" }),
+  createdAt: timestamp("created_at")
+    .$defaultFn(() => new Date())
+    .notNull(),
+}).enableRLS();
+
+// User reviews and ratings
+export const reviews = pgTable("reviews", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  userId: text("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  recommendationId: uuid("recommendation_id")
+    .notNull()
+    .references(() => recommendations.id, { onDelete: "cascade" }),
+  rating: integer("rating").notNull(), // 1-5
+  comment: text("comment"),
+  createdAt: timestamp("created_at")
+    .$defaultFn(() => new Date())
+    .notNull(),
+  updatedAt: timestamp("updated_at")
+    .$defaultFn(() => new Date())
     .notNull(),
 }).enableRLS(); 
