@@ -16,7 +16,7 @@
     "format": "turbo run format"
   },
   "dependencies": {
-    "next": "^15.3.4",
+    "next": "15.3.8",
     "wavesurfer.js": "^7.9.8"
   }
 }
